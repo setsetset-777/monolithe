@@ -137,6 +137,7 @@ export const Projects: CollectionConfig = {
         invalidate(tags.project(doc.id, req.locale as Locale))
         invalidatePrefix('projects')
         invalidatePrefix('projectList')
+        invalidatePrefix('home')
       },
     ],
   },
