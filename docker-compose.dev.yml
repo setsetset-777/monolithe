@@ -1,10 +1,25 @@
 services:
+  install:
+    image: node:26-alpine
+    working_dir: /workspace
+    command: sh -c "
+      npm i -g pnpm@11 &&
+      pnpm install --frozen-lockfile"
+    volumes:
+      - ./:/workspace
+      - node_modules:/workspace/node_modules
+      - pnpm_store:/pnpm-store
+
   astro:
-    image: node:22-alpine
+    image: node:26-alpine
     container_name: monolithe-astro
     working_dir: /workspace
-    command: >
-      sh -c "npm -g install pnpm && pnpm install && pnpm --filter @monolithe/astro dev --port ${SERVER_PORT} --host"
+    depends_on:
+      install:
+        condition: service_completed_successfully
+    command: sh -c "
+      npm i -g pnpm &&
+      pnpm --filter @monolithe/astro dev --port ${SERVER_PORT} --host"
     ports:
       - '${SERVER_PORT:-3000}:${SERVER_PORT:-3000}'
     volumes:
@@ -21,11 +36,17 @@ services:
       - monolithe
 
   payload:
-    image: node:22-alpine
+    image: node:26-alpine
     container_name: monolithe-payload
     working_dir: /workspace
-    command: >
-      sh -c "npm -g install pnpm && pnpm install && pnpm --filter @monolithe/payload dev"
+    depends_on:
+      install:
+        condition: service_completed_successfully
+      mongo:
+        condition: service_started
+    command: sh -c "
+      npm i -g pnpm &&
+      pnpm --filter @monolithe/payload dev"
     ports:
       - '${PAYLOAD_PORT:-3001}:${PAYLOAD_PORT:-3001}'
     volumes:
@@ -33,9 +54,6 @@ services:
       - media:/workspace/media
       - pnpm_store:/pnpm/store
       - node_modules:/workspace/node_modules
-    depends_on:
-      mongo:
-        condition: service_started
     env_file:
       - .env
     networks:

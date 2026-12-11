@@ -1,10 +1,7 @@
 {
   "name": "@monolithe/astro",
   "type": "module",
-  "version": "0.0.1",
-  "engines": {
-    "node": ">=22.12.0"
-  },
+  "version": ">=22.23.4",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -17,7 +14,7 @@
     "@astrojs/node": "^11.1.1",
     "@monolithe/api": "workspace:*",
     "@monolithe/logger": "workspace:*",
-    "astro": "^7.1.6",
+    "astro": "^7.4.14",
     "clsx": "^2.1.1",
     "nodemailer": "^10.3.1",
     "sass": "^1.102.0",
