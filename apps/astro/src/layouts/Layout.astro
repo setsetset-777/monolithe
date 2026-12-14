@@ -42,19 +42,19 @@ const sidebarType = slug === 'pageHome' ? 'big' : 'small'
     {meta?.description && <meta property="og:description" content={meta.description} />}
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.url.href} />
-    {
-      meta?.image?.sizes?.og?.url && (
-        <>
-          <meta
-            property="og:image"
-            content={new URL(meta.image.sizes.og.url, process.env.MEDIA_URL).href}
-          />
-          <meta property="og:image:width" content={String(meta.image.sizes.og.width || 1200)} />
-          <meta property="og:image:height" content={String(meta.image.sizes.og.height || 630)} />
-          {meta.image.alt && <meta property="og:image:alt" content={meta.image.alt} />}
-        </>
-      )
-    }
+    {meta?.image?.sizes?.og?.url && (
+      <>
+        <meta
+          property="og:image"
+          content={new URL(meta.image.sizes.og.url, process.env.MEDIA_URL).href}
+        />
+        <meta property="og:image:width" content={String(meta.image.sizes.og.width || 1200)} />
+        <meta property="og:image:height" content={String(meta.image.sizes.og.height || 630)} />
+        {meta.image.alt && <meta property="og:image:alt" content={meta.image.alt} />}
+      </>
+    )}
+
+    <link rel="canonical" href=`${process.env.CLIENT_URL}${Astro.url.pathname}` />
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -64,16 +64,14 @@ const sidebarType = slug === 'pageHome' ? 'big' : 'small'
     <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
     <meta name="theme-color" content="#1e1e1e" />
 
-    {
-      analytics.enable && (
-        <script
-          is:inline
-          defer
-          src={`${analytics.domain}/script.js`}
-          data-website-id={analytics.id}
-        />
-      )
-    }
+    {analytics.enable && (
+      <script
+        is:inline
+        defer
+        src={`${analytics.domain}/script.js`}
+        data-website-id={analytics.id}
+      />
+    )}
 
     <ClientRouter transition:animate="slide" />
   </head>

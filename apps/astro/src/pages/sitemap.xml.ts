@@ -2,8 +2,8 @@ import { getGeneral } from '@/lib/page'
 
 import type { APIRoute } from 'astro'
 
-export const GET: APIRoute = async ({ site, url }) => {
-  const baseUrl = site?.href ?? url.origin
+export const GET: APIRoute = async () => {
+  const baseUrl = process.env.CLIENT_URL?.replace(/\/$/, '')
   const data = await getGeneral()
 
   const routes = data?.routes ?? {}
